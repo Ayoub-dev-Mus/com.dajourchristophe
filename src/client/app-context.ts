@@ -6,6 +6,12 @@ import { GuardController } from './guard-controller';
 import type { PageController } from './page-controller';
 import { AppState, LandingState, SplashState, ToggledState } from './states';
 
+const SPLASH_SEEN_KEY = 'splash_seen';
+
+interface PanelHistoryState {
+  view?: ArticleView;
+}
+
 const PAGE_COLORS = ['black', 'blue', 'orange', 'red', 'white'] as const;
 
 /**
