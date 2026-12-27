@@ -1,9 +1,6 @@
-// Left-side professional summary rail shown on larger screens.
-@keyframes left-menu-entry-animation {
-  from { opacity: 0.0; }
-    to { opacity: 0.6; }
-}
-
+// Vertical focus rail. Retired by the 2026 hero redesign: the new bottom rail in
+// the hero carries the disciplines, so this stays hidden. The element is kept
+// because the state machine toggles it.
 .page .left-menu {
   grid-area: l;
   padding: 10.5rem 0;

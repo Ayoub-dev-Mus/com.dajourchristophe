@@ -1,8 +1,16 @@
 import type { AppEvent, ArticleView, CapturedEventName, Cleanup } from './types';
+import { isArticleView } from './types';
+import { SECTION_HASHES } from './types';
 import { addListener, composeCleanups } from './dom';
 import { GuardController } from './guard-controller';
 import type { PageController } from './page-controller';
 import { AppState, LandingState, SplashState, ToggledState } from './states';
+
+const SPLASH_SEEN_KEY = 'splash_seen';
+
+interface PanelHistoryState {
+  panel?: ArticleView;
+}
 
 const PAGE_COLORS = ['black', 'blue', 'orange', 'red', 'white'] as const;
 
@@ -17,6 +25,8 @@ export class AppContext {
 
   private readonly cleanup: Cleanup;
   private state: AppState | null = null;
+  private lastScrollY = 0;
+  private readonly reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /**
    * Creates the context and binds global event capture.
@@ -31,6 +41,11 @@ export class AppContext {
     this.cleanup = this.bindEventSources();
   }
 
+  private isArticleView(value: string): value is ArticleView {
+const views: readonly string[] = ['about', 'work', 'projects', 'journal', 'contact'];
+return views.includes(value);
+}
+
   /**
    * Starts the application in the splash state.
    *
@@ -38,6 +53,48 @@ export class AppContext {
    */
   public start(): void {
     this.transitionTo(new SplashState(this, this.controller));
+  }
+
+routeFromLocation(): void {
+  const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
+  if (path && this.isArticleView(path)) {
+    this.showArticle(path);
+  } else {
+    this.showLanding();
+  }
+}
+  
+  /**
+   * Leaves the splash and shows whatever the URL asks for (a panel hash or the landing page).
+   *
+   * @returns Nothing.
+   */
+  public finishSplash(): void {
+    try {
+      window.sessionStorage.setItem(SPLASH_SEEN_KEY, '1');
+    } catch {
+      // Storage can be unavailable (private mode); the splash simply plays again.
+    }
+
+    this.routeFromLocation();
+  }
+
+  /**
+   * Closes the open panel. Steps back in history when the panel was opened in-app,
+   * so the browser Back button and the close button stay in sync.
+   *
+   * @returns Nothing.
+   */
+  public closeArticle(): void {
+    const state = window.history.state as PanelHistoryState | null;
+
+    if (state && state.panel) {
+      window.history.back();
+      return;
+    }
+
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    this.showLanding();
   }
 
   /**
