@@ -282,7 +282,7 @@ menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open n
 document.getElementById('mobile-menu')?.setAttribute('aria-hidden', String(!isOpen));
 if (isOpen) {
 window.setTimeout((): void => {
-(el as HTMLElement | null)?.focus();
+(this.root.querySelector('...') as HTMLElement | null)?.focus();
 }, 180);
 }
 return;
@@ -338,7 +338,8 @@ this.openArticle('contact');
 private resolveTriggerView(target: EventTarget | null): ArticleView | null {
 if (isElementTarget(target)) {
 const dataTrigger = target.closest('[data-view]');
-const dataView = dataTrigger?.dataset.view;if (dataView && isArticleView(dataView)) {
+const dataView = (dataTrigger as HTMLElement | null)?.dataset.view;
+if (dataView && isArticleView(dataView)) {
 return dataView;
 }
 }
