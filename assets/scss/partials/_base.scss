@@ -13,10 +13,8 @@
 }
 
 html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  scroll-behavior: smooth;
-  scroll-padding-top: var(--nav-h);
+  font-family: sans-serif;
+  font-size: 10px;
 }
 
 @property --bg-outer {
@@ -32,8 +30,8 @@ html {
 }
 
 body {
-  min-height: 100vh;
-  min-height: 100svh;
+  width: 100vw;
+  height: auto;
   margin: 0;
   overflow: hidden !important;
   line-height: 1.5;
@@ -50,12 +48,14 @@ body {
   transition: --bg-outer 500ms ease, --bg-inner 500ms ease;
 }
 
-// Lock the page behind an open panel so only the panel scrolls.
-body:has(.article.open) {
-  overflow: hidden;
+@keyframes background-entry-animation {
+  from { opacity: 0; }
+    to { opacity: 1; }
 }
 
-img {
+body::before {
+  content: '';
+  position: absolute;
   display: block;
   top: 0;
   left: 0;

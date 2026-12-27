@@ -12,15 +12,14 @@ import type { AppElements, Cleanup, NullableElement } from './types';
 export function addListener<TEvent extends Event>(
   target: EventTarget,
   type: string,
-  listener: (event: TEvent) => void,
-  options?: AddEventListenerOptions
+  listener: (event: TEvent) => void
 ): Cleanup {
   const eventListener = listener as EventListener;
 
-  target.addEventListener(type, eventListener, options);
+  target.addEventListener(type, eventListener);
 
   return function cleanup(): void {
-    target.removeEventListener(type, eventListener, options);
+    target.removeEventListener(type, eventListener);
   };
 }
 

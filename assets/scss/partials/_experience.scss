@@ -67,7 +67,8 @@
   z-index: 3;
 }
 
-.experience .case .visual img {
+.section.experience .copy::before {
+  content: '';
   position: absolute;
   top: 0;
   bottom: 0;
@@ -128,18 +129,6 @@
   font-size: clamp(2.35rem, 2vw, 3rem);
   font-family: 'Instrument Serif', serif;
   font-weight: 400;
-  line-height: 1.2;
-}
-
-.experience .case .text {
-  color: var(--color-ink-2);
-  line-height: 1.7;
-}
-
-.experience .tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
 }
 
 .section.experience .text {
@@ -166,12 +155,9 @@
   text-decoration: none;
 }
 
-.experience-timeline {
-  display: grid;
-  gap: var(--space-6);
-  margin-top: var(--space-9);
-  padding-top: var(--space-7);
-  border-top: 1px solid var(--color-ink);
+.section.experience .cta:hover {
+  color: #fff;
+  background-color: #111;
 }
 
 .section.experience .cta svg {
