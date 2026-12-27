@@ -1,12 +1,17 @@
 doctype html
-html(dir='ltr', lang='en-US', itemscope, itemtype='http://schema.org')
+
+//- Main Jade entrypoint. Partial files below compose the generated portfolio shell.
+html(dir='ltr', lang='en-US' itemscope='' itemtype='http://schema.org/WebPage')
+
   include partials/_head
+
   body#body
-    .page#page
+    #page.page
       include partials/_splash
       include partials/_navigation
+      #spacer.spacer
+      include partials/_left-menu
       include partials/_banner
-      include partials/_editorial
       include partials/_footer
-      article.article#article(aria-live='polite', aria-label='Portfolio detail panel')
+
     script(src=jsHref)
