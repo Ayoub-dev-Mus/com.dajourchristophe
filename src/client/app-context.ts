@@ -50,6 +50,15 @@ export class AppContext {
     this.transitionTo(new SplashState(this, this.controller));
   }
 
+routeFromLocation(): void {
+  const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
+  if (path && this.isArticleView(path)) {
+    this.showArticle(path);
+  } else {
+    this.showLanding();
+  }
+}
+  
   /**
    * Leaves the splash and shows whatever the URL asks for (a panel hash or the landing page).
    *
