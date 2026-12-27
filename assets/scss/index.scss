@@ -14,3 +14,79 @@
 @use "partials/services";
 @use "partials/panels-legal";
 @use "partials/panels-system";
+
+// Override legacy multi-column .page grid so sections stack full-width.
+html,
+body {
+  height: auto !important;
+  min-height: 100%;
+  overflow-x: clip;
+  overflow-y: auto !important;
+}
+
+.page {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 100vh;
+  padding: 0 !important;
+  grid-template-columns: none !important;
+  grid-template-rows: none !important;
+  grid-template-areas: none !important;
+}
+
+.page > .navigation,
+.page > .banner,
+.page > .editorial,
+.page > .footer {
+  position: relative;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  grid-area: auto !important;
+}
+
+.page > .navigation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+// Button styling for .btn and .btn-accent
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2, 0.5rem);
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  font-family: inherit;
+  font-size: var(--text-sm, 0.95rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-ink, #111111);
+  background: transparent;
+  border: 1px solid var(--color-line-strong, rgba(17, 17, 17, 0.25));
+  border-radius: var(--radius-pill, 9999px);
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.btn:hover {
+  border-color: var(--color-ink, #111111);
+}
+
+.btn-accent {
+  color: var(--color-paper, #e3e3e0);
+  background: var(--color-ink, #111111);
+  border-color: var(--color-ink, #111111);
+}
+
+.btn-accent:hover {
+  color: var(--color-ink, #111111);
+  background: var(--color-accent, #ff4500);
+  border-color: var(--color-accent, #ff4500);
+}
