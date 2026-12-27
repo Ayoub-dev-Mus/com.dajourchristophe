@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   release-minor:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       mode: ${{ steps.release_guard.outputs.mode }}
       version: ${{ steps.release_version.outputs.version }}
