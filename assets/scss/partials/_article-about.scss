@@ -40,43 +40,10 @@
 
 // Shared section layout
 .article .section {
-  --background-color: #d4d4d4;
-
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  width: 100%;
-  height: 100%;
-  padding: 10rem 12.5% 0 calc(12.5% - 9rem);
-  overflow: hidden;
-  // background-color: var(--background-color);
-  // background: radial-gradient(#d7d7d7 70%, #ccc);
-  border-top-left-radius: 40px;
-  border-top-right-radius: 40px;
-  box-shadow: 0 -1px 2.5px 0 rgba(0, 0, 0, .015);
-}
-
-.article .section.about-me {
-  background-image: url('../img/background.svg');
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  box-shadow: none;
-}
-
-.section .button {
-  position: absolute;
-  display: block;
-  width: 40px;
-  height: 40px;
-  top: 5rem;
-  right: 5rem;
-  color: #111;
-  border: 1px solid #111;
-  background: 0 0;
-  border-radius: 40px;
-  z-index: 8000;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-5) var(--gutter) var(--space-9);
 }
 
 // Close button stays reachable while the panel scrolls.

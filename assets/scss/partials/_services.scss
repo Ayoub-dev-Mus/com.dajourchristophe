@@ -1,19 +1,8 @@
-// Services panel layout, discipline rows, and service CTA.
-.article .section.services {
-  align-items: center;
-  padding: 7rem 30rem 0;
-}
-
-.section.services .header {
-  width: 100%;
-}
-
-.header .list {
-  display: flex;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  list-style-type: none;
+// Services panel: header plus an accordion of disciplines.
+.article .section.services .head-grid {
+  display: grid;
+  gap: var(--space-4);
+  align-items: end;
 }
 
 @media (min-width: 62rem) {
