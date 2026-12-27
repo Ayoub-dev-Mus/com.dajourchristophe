@@ -8,7 +8,6 @@ const esbuild = require('esbuild');
 const gulp = require('gulp');
 const pug = require('pug');
 const sass = require('sass');
-const uglify = require('gulp-uglify');
 
 const buildRootPath = path.join(__dirname, 'build');
 const buildClientPath = path.join(buildRootPath, 'client');
@@ -21,6 +20,7 @@ const cssOutputPath = path.join(buildClientAssetsPath, 'css', 'index.css');
 const cssMapPath = path.join(buildClientAssetsPath, 'css', 'index.css.map');
 const clientOutputPath = path.join(buildClientAssetsPath, 'js');
 const clientBundlePath = path.join(clientOutputPath, 'index.js');
+const clientMinBundlePath = path.join(clientOutputPath, 'index.min.js');
 const playwrightUatPath = path.join(__dirname, 'test', 'uat-cross-browser.js');
 const tscPath = path.join(__dirname, 'node_modules', 'typescript', 'bin', 'tsc');
 
@@ -288,15 +288,20 @@ function cssMin() {
 }
 
 /**
- * Minifies the generated JavaScript bundle for production.
+ * Minifies the generated JavaScript bundle for production using esbuild.
  *
- * @returns {NodeJS.ReadWriteStream} Gulp stream for the minification task.
+ * @param {Function} done - Gulp completion callback.
+ * @returns {void}
  */
-function jsMin() {
-  return gulp.src(path.join(buildClientAssetsPath, 'js', 'index.js'))
-    .pipe(uglify())
-    .pipe(require('gulp-rename')('index.min.js'))
-    .pipe(gulp.dest(path.join(buildClientAssetsPath, 'js')));
+function jsMin(done) {
+  esbuild.buildSync({
+    allowOverwrite: true,
+    entryPoints: [clientBundlePath],
+    minify: true,
+    outfile: clientMinBundlePath,
+    target: 'es2022'
+  });
+  done();
 }
 
 /**
