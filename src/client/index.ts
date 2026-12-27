@@ -64,4 +64,5 @@ if (!elements) {
   const app = new AppContext(controller, elements.pageRoot);
 
   app.start();
+  new LocalClock().start();
 }
