@@ -40,8 +40,10 @@
   padding-top: var(--space-5);
 }
 
-// The h1 only groups the two name layers for assistive tech; its children are
-// laid out directly on the hero grid.
+.page .banner.hide {
+  visibility: hidden;
+}
+
 .banner .hero {
   display: contents;
 }
@@ -374,32 +376,26 @@
   }
 }
 
-// Phones: the services section repeats the disciplines, so the rail keeps
-// only the local time.
-@media (max-width: 39.999rem) {
-  .banner .discipline-list {
-    display: none;
-  }
-
-  .banner .disciplines {
-    margin-top: var(--space-6);
-  }
+@keyframes banner-label-animation {
+  from { opacity: .00; }
+    to { opacity: .15; }
 }
 
-// Narrow phones: one highlight per line, number then label.
-@media (max-width: 29.999rem) {
-  .banner .stats {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-2);
-  }
-
-  .banner .stat {
-    flex-direction: row;
-    align-items: baseline;
-    gap: var(--space-3);
-  }
-
-  .banner .stat dt {
-    min-width: 6.5rem;
-  }
+.banner .label {
+  display: none !important;
+  position: absolute;
+  top: 4.5rem;
+  left: -1.5rem;
+  line-height: 1;
+  opacity: 0;
+  color: #d4d4d4;
+  font-size: 1000%;
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
+  font-style: normal;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-shadow: 1px 1px 1px rgba(255,255,255,.055), -1px -1px 1px rgba(0,0,0,.055);
+  animation: banner-label-animation 240ms linear 2.5s forwards;
+  z-index: -1;
 }

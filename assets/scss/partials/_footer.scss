@@ -70,6 +70,10 @@
   color: var(--color-muted);
 }
 
+.page .footer.hide {
+  visibility: hidden;
+}
+
 .footer .legal-list {
   display: flex;
   gap: var(--space-5);

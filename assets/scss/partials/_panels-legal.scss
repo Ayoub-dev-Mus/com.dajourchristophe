@@ -1,4 +1,11 @@
-// Social Media, Contact and legal panels.
+// Shared social/contact/legal panel shell and legal document typography.
+.article .section.social-media,
+.article .section.contact,
+.article .section.legal {
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 0 4rem 0 12.5rem;
+}
 
 // Social
 .social-media .social-grid {
@@ -16,15 +23,53 @@
   display: grid;
   grid-template-columns: 3rem minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-4);
-  min-height: 6rem;
-  padding: var(--space-5);
-  color: var(--color-ink);
-  text-decoration: none;
-  background-color: var(--color-elevated);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
-  transition: border-color var(--duration-fast) ease, box-shadow var(--duration-base) ease, transform var(--duration-base) var(--ease-out);
+  margin: 0 0 2rem;
+  letter-spacing: .14em;
+  color: #9a9a9a;
+  font-size: 1.1rem;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 700;
+}
+
+.section.social-media .eyebrow .dot,
+.section.contact .eyebrow .dot,
+.section.legal .eyebrow .dot {
+  width: .55rem;
+  height: .55rem;
+  margin-right: 1.2rem;
+  background-color: #111;
+  border-radius: 50%;
+}
+
+.section.social-media .hero,
+.section.contact .hero,
+.section.legal .hero {
+  margin: 0 0 2.4rem;
+  line-height: .92;
+  letter-spacing: -0.18rem;
+  color: #232323;
+  font-size: clamp(5.4rem, 5.8vw, 8.2rem);
+  font-family: 'Roboto', sans-serif;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.section.social-media .lede,
+.section.contact .lede,
+.section.legal .lede {
+  max-width: 52rem;
+  margin: 0 0 5rem;
+  line-height: 1.7;
+  color: #4a4a4a;
+  font-size: 1.6rem;
+  font-family: 'Roboto', sans-serif;
+}
+
+.section.social-media .social-list {
+  width: min(100%, 46rem);
+  margin: 0;
+  padding: 2rem 0 0;
+  list-style-type: none;
 }
 
 .social-media .social-link:hover {
@@ -71,9 +116,9 @@
   transition: transform var(--duration-base) var(--ease-out), color var(--duration-fast) ease;
 }
 
-.social-media .social-link:hover .arrow {
-  color: var(--color-accent-ink);
-  transform: translate(2px, -2px);
+.section.contact .contact-row {
+  width: 100%;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 // Contact
@@ -166,8 +211,11 @@
 
 .contact .bullet-item {
   position: relative;
-  padding-left: var(--space-5);
-  color: var(--color-ink-2);
+  padding: 0 0 1.6rem 2.4rem;
+  line-height: 1.7;
+  color: #474747;
+  font-size: 1.45rem;
+  font-family: 'Roboto', sans-serif;
 }
 
 .contact .bullet-item::before {
@@ -209,7 +257,24 @@
 
 .contact .expect-item strong {
   display: block;
-  font-size: var(--text-md);
+  margin-bottom: .5rem;
+  letter-spacing: .04em;
+  color: #4b4b4b;
+  font-size: 1.2rem;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 700;
+}
+
+.section.contact .expect-item .copy p {
+  margin: 0;
+  line-height: 1.7;
+  color: #666;
+  font-size: 1.35rem;
+  font-family: 'Roboto', sans-serif;
+}
+
+.section.legal .shell {
+  width: min(100%, 108rem);
 }
 
 .contact .expect-item p {

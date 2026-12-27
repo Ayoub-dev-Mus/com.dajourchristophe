@@ -46,7 +46,6 @@ jobs:
       - name: Capture release version
         id: release_version
         run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
-
       - name: Install dependencies
         if: steps.release_guard.outputs.mode == 'prepare'
         run: npm ci
