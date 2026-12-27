@@ -9,7 +9,7 @@ import { AppState, LandingState, SplashState, ToggledState } from './states';
 const SPLASH_SEEN_KEY = 'splash_seen';
 
 interface PanelHistoryState {
-  view?: ArticleView;
+  panel?: ArticleView;
 }
 
 const PAGE_COLORS = ['black', 'blue', 'orange', 'red', 'white'] as const;
