@@ -1,53 +1,40 @@
-name: Deploy Production
+name: Deploy to GitHub Pages
 
 on:
-  workflow_call:
-    inputs:
-      target_ref:
-        required: false
-        type: string
+  push:
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      target_ref:
-        description: Git ref to deploy, such as a tag or branch name
-        required: false
-        type: string
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: deploy-production
+  group: pages
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-24.04
-
     steps:
-      - name: Deploy tagged release to AWS
-        uses: appleboy/ssh-action@v1.2.2
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          host: ${{ secrets.AWS_EC2_HOST }}
-          username: ${{ secrets.AWS_EC2_USER }}
-          key: ${{ secrets.AWS_EC2_SSH_KEY }}
-          script: |
-            export REPO_URL="https://github.com/DaJourJChristophe/com.dajourchristophe.git"
-            export REPO_DIR="$HOME/com.dajourchristophe"
-            TARGET_REF_INPUT="${{ inputs.target_ref }}"
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:prod
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/client
 
-            if [ -n "$TARGET_REF_INPUT" ]; then
-              export TARGET_REF="$TARGET_REF_INPUT"
-            else
-              export TARGET_REF="${{ github.ref_name }}"
-            fi
-
-            if [ ! -d "$REPO_DIR/.git" ]; then
-              sudo apt-get update
-              sudo apt-get install -y git
-              git clone "$REPO_URL" "$REPO_DIR"
-            fi
-
-            cd "$REPO_DIR"
-            git fetch origin --tags
-            bash scripts/deploy-aws-instance.sh
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
