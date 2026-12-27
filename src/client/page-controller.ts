@@ -298,186 +298,290 @@ appEvent.event.preventDefault();
 onOpen(view);
 }
 }
-/**
-• Handles clicks and keys inside rendered article panels.
-• @param appEvent - Context-dispatched event.
-• @param onClose - Callback invoked when the panel should close.
-• @returns Nothing.
-*/
-public handleArticleEvent(appEvent: AppEvent, onClose: () => void): void {
-if (appEvent.type !== 'click' || !isElementTarget(appEvent.target)) {
-return;
-}
-if (appEvent.target.closest('#close')) {
-appEvent.event.preventDefault();
-onClose();
-return;
-}
-const copyButton = appEvent.target.closest('#copy-email');
-if (copyButton) {
-appEvent.event.preventDefault();
-if (navigator.clipboard && navigator.clipboard.writeText) {
-void navigator.clipboard.writeText(CONTACT_EMAIL);
-}
-copyButton.classList.add('copied');
-window.clearTimeout(this.copyResetId);
-this.copyResetId = window.setTimeout((): void => {
-copyButton.classList.remove('copied');
-}, 1800);
-return;
-}
-if (appEvent.target.closest('#get-in-touch-cta') || appEvent.target.closest('#services-contact-cta')) {
-appEvent.event.preventDefault();
-this.openArticle('contact');
-}
-}
-/**
-• Resolves the target ArticleView from a clicked navigation or CTA trigger.
-• @param target - Event target to inspect.
-• @returns Matching ArticleView when triggered; otherwise null.
-*/
-private resolveTriggerView(target: EventTarget | null): ArticleView | null {
-if (isElementTarget(target)) {
-const dataTrigger = target.closest('[data-view]');
-const dataView = dataTrigger?.dataset.view;if (dataView && isArticleView(dataView)) {
-return dataView;
-}
-}
-if (hitsElement(target, this.elements.openCtaButton) || hitsElement(target, this.elements.experienceButton)) {
-return 'experience';
-}
-if (hitsElement(target, this.elements.workWithMeButton)) {
-return 'contact';
-}
-if (hitsElement(target, this.elements.servicesButton)) {
-return 'services';
-}
-if (hitsElement(target, this.elements.aboutMeButton)) {
-return 'about-me';
-}
-if (hitsElement(target, this.elements.socialMediaButton)) {
-return 'social-media';
-}
-if (hitsElement(target, this.elements.termsButton)) {
-return 'terms';
-}
-if (hitsElement(target, this.elements.privacyButton)) {
-return 'privacy';
-}
-return null;
-}
-/**
-• Removes active styling from all navigation buttons.
-• @returns Nothing.
-*/
-private clearActiveButtons(): void {
-this.elements.navigationButtons.forEach((button) => {
-const parent = button.parentElement;if (parent && parent.classList.contains('active')) {
-parent.classList.remove('active');
-}
-});
-}
-/**
-• Resolves the navigation button associated with an article view.
-• @param view - Article view to map to navigation.
-• @returns Matching navigation button when one exists; otherwise null.
-*/
-private getActiveButton(view: ArticleView): HTMLButtonElement | null {
-switch (view) {
-case 'about-me':
-return this.elements.aboutMeButton;
-case 'experience':
-return this.elements.experienceButton;
-case 'services':
-return this.elements.servicesButton;
-case 'social-media':
-return this.elements.socialMediaButton;
-default:
-return null;
-}
-}
-/**
-• Dispatches a view name to its specific render function.
-• @param view - Article view to render.
-• @returns Nothing.
-*/
-private renderView(view: ArticleView): void {
-switch (view) {
-case 'about-me':
-this.renderAboutMeSection();
-return;
-case 'contact':
-this.renderContactSection();
-return;
-case 'experience':
-this.renderExperienceSection();
-return;
-case 'privacy':
-this.renderLegalSection('privacy');
-return;
-case 'services':
-this.renderServicesSection();
-return;
-case 'social-media':
-this.renderSocialMediaSection();
-return;
-case 'terms':
-this.renderLegalSection('terms');
-return;
-}
-}
-/**
-• Renders the contact article markup.
-• @returns Nothing.
-*/
-private renderContactSection(): void {
-this.elements.articleTarget.innerHTML = `
-${closeButton('contact')}
- CONTACT
-Let's Build
-Something
-I'm always open to meaningful projects and technical challenges that create real-world impact.
-EMAIL
-${CONTACT_EMAIL}
+  /**
+   * Handles clicks and keys inside rendered article panels.
+   *
+   * @param appEvent - Context-dispatched event.
+   * @param onClose - Callback invoked when the panel should close.
+   * @returns Nothing.
+   */
+  public handleArticleEvent(appEvent: AppEvent, onClose: () => void): void {
+    if (appEvent.type !== 'click' || !isElementTarget(appEvent.target)) {
+      return;
+    }
 
-${COPY_ICON}
+    if (appEvent.target.closest('#close')) {
+      appEvent.event.preventDefault();
+      onClose();
+      return;
+    }
 
+    const copyButton = appEvent.target.closest<HTMLElement>('#copy-email');
 
+    if (copyButton) {
+      appEvent.event.preventDefault();
 
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        void navigator.clipboard.writeText(CONTACT_EMAIL);
+      }
 
-HOW TO REACH OUT
-• Send a brief overview of what you're working on, the problem you're trying to solve, and what you're looking for.
-• What's the project or goal?
-• What stage are you in?
-• What kind of support are you looking for?
-• Any relevant details or constraints.
-WHAT TO EXPECT
-SERIOUS INQUIRIES. CLEAR COMMUNICATION. REAL IMPACT.
+      copyButton.classList.add('copied');
+      window.clearTimeout(this.copyResetId);
+      this.copyResetId = window.setTimeout((): void => {
+        copyButton.classList.remove('copied');
+      }, 1800);
+
+      return;
+    }
+
+    if (appEvent.target.closest('#get-in-touch-cta') || appEvent.target.closest('#services-contact-cta')) {
+      appEvent.event.preventDefault();
+      this.openArticle('contact');
+    }
+  }
+
+  /**
+   * Resolves the target ArticleView from a clicked navigation or CTA trigger.
+   *
+   * @param target - Event target to inspect.
+   * @returns Matching ArticleView when triggered; otherwise null.
+   */
+  private resolveTriggerView(target: EventTarget | null): ArticleView | null {
+    if (isElementTarget(target)) {
+      const dataTrigger = target.closest<HTMLElement>('[data-view]');
+      const dataView = dataTrigger?.dataset.view;
+
+      if (dataView && isArticleView(dataView)) {
+        return dataView;
+      }
+    }
+
+    if (hitsElement(target, this.elements.openCtaButton) || hitsElement(target, this.elements.experienceButton)) {
+      return 'experience';
+    }
+
+    if (hitsElement(target, this.elements.workWithMeButton)) {
+      return 'contact';
+    }
+
+    if (hitsElement(target, this.elements.servicesButton)) {
+      return 'services';
+    }
+
+    if (hitsElement(target, this.elements.aboutMeButton)) {
+      return 'about-me';
+    }
+
+    if (hitsElement(target, this.elements.socialMediaButton)) {
+      return 'social-media';
+    }
+
+    if (hitsElement(target, this.elements.termsButton)) {
+      return 'terms';
+    }
+
+    if (hitsElement(target, this.elements.privacyButton)) {
+      return 'privacy';
+    }
+
+    return null;
+  }
+
+  /**
+   * Removes active styling from all navigation buttons.
+   *
+   * @returns Nothing.
+   */
+  private clearActiveButtons(): void {
+    this.elements.navigationButtons.forEach((button) => {
+      const parent = button.parentElement;
+
+      if (parent && parent.classList.contains('active')) {
+        parent.classList.remove('active');
+      }
+    });
+  }
+
+  /**
+   * Resolves the navigation button associated with an article view.
+   *
+   * @param view - Article view to map to navigation.
+   * @returns Matching navigation button when one exists; otherwise null.
+   */
+  private getActiveButton(view: ArticleView): HTMLButtonElement | null {
+    switch (view) {
+      case 'about-me':
+        return this.elements.aboutMeButton;
+      case 'experience':
+        return this.elements.experienceButton;
+      case 'services':
+        return this.elements.servicesButton;
+      case 'social-media':
+        return this.elements.socialMediaButton;
+      default:
+        return null;
+    }
+  }
+
+  /**
+   * Dispatches a view name to its specific render function.
+   *
+   * @param view - Article view to render.
+   * @returns Nothing.
+   */
+  private renderView(view: ArticleView): void {
+    switch (view) {
+      case 'about-me':
+        this.renderAboutMeSection();
+        return;
+      case 'contact':
+        this.renderContactSection();
+        return;
+      case 'experience':
+        this.renderExperienceSection();
+        return;
+      case 'privacy':
+        this.renderLegalSection('privacy');
+        return;
+      case 'services':
+        this.renderServicesSection();
+        return;
+      case 'social-media':
+        this.renderSocialMediaSection();
+        return;
+      case 'terms':
+        this.renderLegalSection('terms');
+        return;
+    }
+  }
+
+  /**
+   * Renders the contact article markup.
+   *
+   * @returns Nothing.
+   */
+  private renderContactSection(): void {
+    this.elements.articleTarget.innerHTML = `
+<section class="section contact" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+  ${closeButton('contact')}
+  <div class="shell">
+    <label class="eyebrow"><span class="dot"></span> CONTACT</label>
+    <h2 class="hero" id="contact-title">Let's Build<br>Something</h2>
+    <p class="lede">I'm always open to meaningful projects and technical challenges that create real-world impact.</p>
+    <div class="contact-row">
+      <label class="meta">EMAIL</label>
+      <div class="email-line">
+        <a class="email" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>
+        <button class="copy-button" id="copy-email" type="button" aria-label="Copy email address">
+          ${COPY_ICON}
+        </button>
+      </div>
+    </div>
+    <div class="detail-grid">
+      <div class="column">
+        <label class="meta">HOW TO REACH OUT</label>
+        <ul class="bullet-list">
+          <li class="bullet-item">Send a brief overview of what you're working on, the problem you're trying to solve, and what you're looking for.</li>
+          <li class="bullet-item">What's the project or goal?</li>
+          <li class="bullet-item">What stage are you in?</li>
+          <li class="bullet-item">What kind of support are you looking for?</li>
+          <li class="bullet-item">Any relevant details or constraints.</li>
+        </ul>
+      </div>
+      <div class="column expectations">
+        <label class="meta">WHAT TO EXPECT</label>
+        <ul class="expect-list">
+          <li class="expect-item">
+            <span class="icon" aria-hidden="true">${PLUS_ICON}</span>
+            <div class="copy">
+              <strong>RESPONSE TIME</strong>
+              <p>I aim to respond within 3-5 business days.</p>
+            </div>
+          </li>
+          <li class="expect-item">
+            <span class="icon" aria-hidden="true">${PLUS_ICON}</span>
+            <div class="copy">
+              <strong>PROJECT FIT</strong>
+              <p>I focus on technically ambitious and impactful work.</p>
+            </div>
+          </li>
+          <li class="expect-item">
+            <span class="icon" aria-hidden="true">${PLUS_ICON}</span>
+            <div class="copy">
+              <strong>COLLABORATION</strong>
+              <p>Clear communication, high standards, and great execution.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <label class="footer-note">SERIOUS INQUIRIES. CLEAR COMMUNICATION. REAL IMPACT.</label>
+  </div>
+</section>
 `;
-}
-/**
-• Renders the about-me article markup.
-• @returns Nothing.
-*/
-private renderAboutMeSection(): void {
-this.elements.articleTarget.innerHTML = `
-${closeButton('about me')}
-UNMATCHED
-UNMATCHED
-UNMATCHED
-UNMATCHED
-UNMATCHED
+  }
+
+  /**
+   * Renders the about-me article markup.
+   *
+   * @returns Nothing.
+   */
+  private renderAboutMeSection(): void {
+    this.elements.articleTarget.innerHTML = `
+<section class="section about-me" role="dialog" aria-modal="true" aria-labelledby="about-title">
+  ${closeButton('about me')}
+  <ul class="list">
+    <li class="list-item">
+      <hr>
+      <h1 class="title" id="about-title">
+        Hey, I'm<br><span class="highlight">Da'Jour J. Christophe</span>
+        <span class="sub">Engineering intelligence from first principles</span>
+      </h1>
+      <p class="text">
+        I engineer adaptive systems that learn, evolve, and perform under real-world constraints. My work combines deep technical rigor with first-principles thinking, building intelligence from the ground up, not from assumptions.
+        <br><br>
+        Prior to his military service, Christophe worked as a <strong>Software Engineer at Drexel University</strong> in Philadelphia, where he designed and developed software systems in a production environment. Building on this experience, he later enlisted in the United States Air Force and served for over eight years.
+        <br><br>
+        After his transition back to civilian life, he transformed that experience into a defining inflection point, leveraging <strong>more than a decade of experience in software design and engineering</strong> to pivot into Data Science. Today, his work focuses on <strong>experimental, low-latency, end-to-end meta-learning architectures</strong>, with an emphasis on building adaptive systems that operate efficiently in dynamic environments.
+      </p>
+      <button class="link" id="get-in-touch-cta" type="button" aria-label="Open contact panel from about me">Let's Build</button>
+    </li>
+    <li class="list-item">
+      <figure class="fig">
+        <img class="img" src="./assets/img/profile2.jpg" alt="Portrait of Da'Jour J. Christophe" />
+        <img class="img" src="./assets/img/profile2.jpg" alt="" aria-hidden="true" />
+      </figure>
+      <span class="quote"><em>"I don't follow systems. I design them."</em><br><span>- Da'Jour J. Christophe</span></span>
+    </li>
+  </ul>
+  <label class="label">UNMATCHED</label>
+  <label class="label">UNMATCHED</label>
+  <label class="label">UNMATCHED</label>
+  <label class="label">UNMATCHED</label>
+  <label class="label">UNMATCHED</label>
+</section>
 `;
-}
-/**
-• Renders the services article markup with expandable service rows.
-• @returns Nothing.
-*/
-private renderServicesSection(): void {
-this.elements.articleTarget.innerHTML = `
-${closeButton('services')}
-SERVICES
-• I work at the intersection of data, algorithms, and performance
+  }
+
+  /**
+   * Renders the services article markup with expandable service rows.
+   *
+   * @returns Nothing.
+   */
+  private renderServicesSection(): void {
+    this.elements.articleTarget.innerHTML = `
+<section class="section services" role="dialog" aria-modal="true" aria-labelledby="services-title">
+  ${closeButton('services')}
+  <div class="header">
+    <label>SERVICES</label>
+    <ul class="list">
+      <li class="list-item">
+        <h2 class="hero" id="services-title">
+          Technical disciplines.<br>Real-world <em>impact</em>.
+        </h2>
+      </li>
+      <li class="list-item">
+I work at the intersection of data, algorithms, and performance
 to build systems that are intelligent, scalable, and built last.
 • 
 	• 01
