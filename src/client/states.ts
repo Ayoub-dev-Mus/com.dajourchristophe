@@ -89,28 +89,8 @@ export abstract class InteractiveState extends AppState {
   public override handleEvent(appEvent: AppEvent): void {
     super.handleEvent(appEvent);
 
-    this.controller.handleLandingEvent(appEvent, {
-      onAboutMe: (): void => {
-        this.context.showArticle('about-me');
-      },
-      onContact: (): void => {
-        this.context.showArticle('contact');
-      },
-      onExperience: (): void => {
-        this.context.showArticle('experience');
-      },
-      onPrivacy: (): void => {
-        this.context.showArticle('privacy');
-      },
-      onServices: (): void => {
-        this.context.showArticle('services');
-      },
-      onSocialMedia: (): void => {
-        this.context.showArticle('social-media');
-      },
-      onTerms: (): void => {
-        this.context.showArticle('terms');
-      }
+    this.controller.handleLandingEvent(appEvent, (view: ArticleView): void => {
+      this.context.showArticle(view);
     });
   }
 }
