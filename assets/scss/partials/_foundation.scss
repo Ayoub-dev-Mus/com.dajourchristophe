@@ -1,61 +1,76 @@
-@use "sass:math";
+// Design tokens: colour, typography, spacing, radius, motion and layout.
+// Every partial reads from these custom properties, so the whole look can be
+// tuned from this one file.
+// Fonts load from Google Fonts (see template/partials/_head.pug):
+// Archivo variable (widths 62-125%, weights 100-900) and Meow Script for the splash signature.
 
-// Design tokens, responsive 12-column utilities, accessibility helpers, and focus styling.
 :root {
-  --sidebar-width: 70px;
-  --main-width: calc(100% - (2 * var(--sidebar-width)));
-  --navigation-height: 100px;
-  --footer-height: 20%;
-  --spacer-height: 40px;
-  --sidebar-height: calc(100% - (var(--navigation-height) + var(--footer-height) + var(--spacer-height)));
-  --article-height: calc(100vh - var(--navigation-height));
-  --splash-height: 100vh;
+  // Colour
+  --color-paper: #e3e3e0;          // cool aluminium, close to the portrait's studio grey
+  --color-surface: #ededea;
+  --color-elevated: #ffffff;
+  --color-ink: #000000;
+  --color-ink-2: #2a2a28;
+  --color-muted: #575754;          // 5.9:1 on paper, passes WCAG AA
+  --color-line: rgba(0, 0, 0, .12);
+  --color-line-strong: rgba(0, 0, 0, .3);
+  --color-accent: #ff4f00;         // international orange (aviation safety colour), used sparingly
+  --color-accent-ink: #b33600;     // accent for small text on paper (AA)
+  --color-accent-display: #e04500; // accent for display type on paper (3.25:1, AA large text)
+
+  // Typography
+  --font-sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Archivo', 'Helvetica Neue', Arial, sans-serif; // one family site-wide
+  --font-script: 'Meow Script', 'Segoe Script', 'Brush Script MT', cursive;
+
+  --text-xs: .75rem;
+  --text-sm: .875rem;
+  --text-md: 1rem;
+  --text-lg: clamp(1.0625rem, .98rem + .35vw, 1.25rem);
+  --text-xl: clamp(1.375rem, 1.15rem + .9vw, 1.875rem);
+  --text-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  --text-display: clamp(2.75rem, 1.6rem + 5.4vw, 6.25rem);
+
+  // Spacing (4px base)
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --gutter: clamp(1.25rem, .6rem + 3vw, 4.5rem);
+
+  // Radius and elevation
+  --radius-sm: .5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --radius-pill: 999px;
+  --shadow-sheet: 0 -1px 0 rgba(0, 0, 0, .3);
+  --shadow-card: none;             // flat surfaces: structure comes from rules, not shadows
+
+  // Motion
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-editorial: cubic-bezier(.22, 1, .36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 320ms;
+  --duration-slow: 560ms;
+  --duration-editorial: 760ms;
+
+  // Layout
+  --content-max: 90rem;
+  --nav-h: 4.5rem;                 // one row: monogram, CTA, menu toggle
 }
 
-$grid-columns: 12;
-$grid-breakpoints: (
-  sm: 36rem,
-  md: 48rem,
-  lg: 62rem,
-  xl: 75rem,
-  xxl: 90rem
-);
-
-@mixin make-grid-columns($prefix: '') {
-  @for $column from 1 through $grid-columns {
-    .#{$prefix}col-#{$column} {
-      flex: 0 0 math.percentage(math.div($column, $grid-columns));
-      max-width: math.percentage(math.div($column, $grid-columns));
-    }
+@media (min-width: 62rem) {
+  :root {
+    --nav-h: 4.75rem;
   }
 }
 
-.container-12 {
-  width: min(100%, 120rem);
-  margin-inline: auto;
-  padding-inline: clamp(1.6rem, 4vw, 4rem);
-}
-
-.row-12 {
-  display: flex;
-  flex-wrap: wrap;
-  margin-inline: -1.2rem;
-}
-
-[class*='col-'] {
-  width: 100%;
-  min-width: 0;
-  padding-inline: 1.2rem;
-}
-
-@include make-grid-columns();
-
-@each $name, $breakpoint in $grid-breakpoints {
-  @media (min-width: $breakpoint) {
-    @include make-grid-columns('#{$name}-');
-  }
-}
-
+// Accessibility helpers
 .sr-only {
   position: absolute;
   width: 1px;
@@ -67,9 +82,8 @@ $grid-breakpoints: (
   border: 0;
 }
 
-:where(a, button):focus-visible {
-  outline: 2px solid #111;
-  outline-offset: 4px;
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
 }
-
-// * { outline: 1px solid red }
