@@ -41,6 +41,11 @@ export class AppContext {
     this.cleanup = this.bindEventSources();
   }
 
+  private isArticleView(value: string): value is ArticleView {
+const views: readonly string[] = ['about', 'work', 'projects', 'journal', 'contact'];
+return views.includes(value);
+}
+
   /**
    * Starts the application in the splash state.
    *
