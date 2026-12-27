@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   release-minor:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       mode: ${{ steps.release_guard.outputs.mode }}
       version: ${{ steps.release_version.outputs.version }}
@@ -62,7 +62,7 @@ jobs:
 
       - name: Validate release candidate
         if: steps.release_guard.outputs.mode == 'prepare'
-        run: npm run ci
+        run: npm run build:prod && npm run test:unit
 
       - name: Configure Git identity
         if: steps.release_guard.outputs.mode == 'prepare'

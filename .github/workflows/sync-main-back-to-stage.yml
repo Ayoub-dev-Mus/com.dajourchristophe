@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   sync-main-to-stage:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Check out repository

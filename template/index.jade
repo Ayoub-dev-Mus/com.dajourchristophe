@@ -1,4 +1,4 @@
-doctype html
+﻿doctype html
 
 //- Main Jade entrypoint. Partial files below compose the generated portfolio shell.
 html(dir='ltr', lang='en-US' itemscope='' itemtype='http://schema.org/WebPage')
@@ -13,6 +13,7 @@ html(dir='ltr', lang='en-US' itemscope='' itemtype='http://schema.org/WebPage')
       include partials/_left-menu
       include partials/_banner
       include partials/_editorial
+      #article.article(aria-live='polite')
       include partials/_footer
 
     script(src=jsHref)

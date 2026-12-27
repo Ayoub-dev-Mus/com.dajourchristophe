@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   validate-stage:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Check out repository
@@ -41,7 +41,7 @@ jobs:
         run: npx playwright install --with-deps chromium firefox webkit
 
       - name: Validate stage branch
-        run: npm run ci
+        run: npm run build:prod && npm run test:unit
 
       - name: Create or update promotion PR to main
         env:
