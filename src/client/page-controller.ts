@@ -273,7 +273,6 @@ export class PageController {
     }
 
     if (isElementTarget(appEvent.target)) {
-Use code with caution.
 const menuToggle = appEvent.target.closest('#menu-toggle');
 if (menuToggle) {
 appEvent.event.preventDefault();
