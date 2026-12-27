@@ -1,0 +1,629 @@
+<!-- Rendered DOM of the 7 detail panels. index.js injects each one into <article id="article"> when it is opened. -->
+
+<!-- ==================== About ==================== -->
+<article
+  class="article open"
+  id="article"
+  aria-label="Portfolio detail panel"
+  style="
+    --about-hero-track-x: 0px;
+    --about-hero-track-y: 0px;
+    --about-hero-counter-x: 0px;
+    --about-hero-counter-y: 0px;
+    --about-image-front-x: 0px;
+    --about-image-front-y: 0px;
+    --about-image-back-x: 0px;
+    --about-image-back-y: 0px;
+  "
+>
+  <section class="section about-me" role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <button class="button close" id="close" type="button" aria-label="Close about me panel">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+    </button>
+    <div class="about-grid">
+      <div class="copy">
+        <h2 class="title" id="about-title">Hey, I'm Da'Jour.</h2>
+        <p class="subtitle">Engineering intelligence from first principles.</p>
+        <div class="text">
+          <p>
+            I engineer adaptive systems that learn, evolve and perform under real-world constraints. My work combines deep technical rigour
+            with first-principles thinking, building intelligence from the ground up, not from assumptions.
+          </p>
+          <p>
+            Before my military service, I worked as a <strong>software engineer at Drexel University</strong> in Philadelphia, designing and
+            building software systems in production. I then enlisted in the <strong>United States Air Force</strong> and served for more
+            than eight years.
+          </p>
+          <p>
+            Back in civilian life, I turned that experience into a new chapter, using
+            <strong>more than a decade of software design and engineering</strong> to move into data science. Today my work focuses on
+            <strong>experimental, low-latency, end-to-end meta-learning architectures</strong>: adaptive systems that run efficiently in
+            dynamic environments.
+          </p>
+        </div>
+        <ul class="facts" aria-label="Background">
+          <li><strong>10+</strong><span>Years in software</span></li>
+          <li><strong>8+</strong><span>Years US Air Force</span></li>
+          <li><strong>C++ / Python</strong><span>Core languages</span></li>
+        </ul>
+        <button class="btn btn-primary" id="get-in-touch-cta" type="button" data-view="contact">
+          <span>Let's build together</span
+          ><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              d="M5 12h14M13 6l6 6-6 6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </button>
+      </div>
+      <div class="media">
+        <figure class="photo">
+          <picture
+            ><source type="image/webp" srcset="./assets/img/about.webp" />
+            <img
+              src="./assets/img/about.jpg"
+              alt="Da'Jour J. Christophe standing outdoors"
+              width="374"
+              height="474"
+              loading="lazy"
+              decoding="async"
+          /></picture>
+        </figure>
+        <blockquote class="quote">
+          <p>"I don't follow systems. I design them."</p>
+          <cite>Da'Jour J. Christophe</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+</article>
+
+<!-- ==================== Case study: Cycle Philly ==================== -->
+<article
+  class="article open"
+  id="article"
+  aria-label="Portfolio detail panel"
+  style="
+    --about-hero-track-x: 0px;
+    --about-hero-track-y: 0px;
+    --about-hero-counter-x: 0px;
+    --about-hero-counter-y: 0px;
+    --about-image-front-x: 0px;
+    --about-image-front-y: 0px;
+    --about-image-back-x: 0px;
+    --about-image-back-y: 0px;
+  "
+>
+  <section class="section experience" role="dialog" aria-modal="true" aria-labelledby="experience-title">
+    <button class="button close" id="close" type="button" aria-label="Close experience panel">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+    </button>
+    <header class="section-head">
+      <span class="eyebrow">Case study</span>
+    </header>
+    <article class="case">
+      <figure class="visual">
+        <picture
+          ><source
+            type="image/webp"
+            srcset="./assets/img/bikes-640.webp 640w, ./assets/img/bikes.webp 1000w"
+            sizes="(min-width: 62rem) 50vw, 100vw" />
+          <img
+            src="./assets/img/bikes.jpg"
+            alt="Rows of docked bicycles in the Philadelphia bike share network"
+            width="1000"
+            height="750"
+            loading="lazy"
+            decoding="async"
+        /></picture>
+        <figcaption>Philadelphia, 2026</figcaption>
+      </figure>
+      <div class="copy">
+        <h2 class="name" id="experience-title">Cycle Philly</h2>
+        <h3 class="subhero">An exploration of Philadelphia's bike share network</h3>
+        <p class="text">
+          A data-driven exploration of Philadelphia's bike share ecosystem. I analysed usage patterns, station performance and
+          infrastructure gaps to uncover insights that can drive smarter expansion and improve the rider experience.
+        </p>
+        <p class="text">
+          The result is an interactive system that turns complex mobility data into clear, actionable decisions for a more connected city.
+        </p>
+        <ul class="tags" aria-label="Focus areas">
+          <li>Data analysis</li>
+          <li>Urban mobility</li>
+          <li>Visualisation</li>
+        </ul>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-view="contact">
+            <span>Discuss a similar project</span
+            ><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M5 12h14M13 6l6 6-6 6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Services ==================== -->
+    <article
+      class="article open"
+      id="article"
+      aria-label="Portfolio detail panel"
+      style="
+        --about-hero-track-x: 0px;
+        --about-hero-track-y: 0px;
+        --about-hero-counter-x: 0px;
+        --about-hero-counter-y: 0px;
+        --about-image-front-x: 0px;
+        --about-image-front-y: 0px;
+        --about-image-back-x: 0px;
+        --about-image-back-y: 0px;
+      "
+    >
+      <section class="section services" role="dialog" aria-modal="true" aria-labelledby="services-title">
+        <button class="button close" id="close" type="button" aria-label="Close services panel">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </button>
+        <header class="section-head">
+          <div class="head-grid">
+            <h2 class="title" id="services-title">Technical disciplines.<br />Real-world <em>impact</em>.</h2>
+            <p class="lede">
+              I work at the intersection of data, algorithms and performance to build intelligent, scalable systems designed for the long
+              term.
+            </p>
+          </div>
+        </header>
+        <ul class="service-list">
+          <li class="service">
+            <button
+              class="service-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="service-system-design"
+              aria-label="Learn more about System design"
+            >
+              <span class="name">System design</span>
+              <span class="desc"
+                >Designing scalable distributed systems with a focus on reliability, efficiency and long-term adaptability.<span
+                  class="learn-more"
+                  >Learn more</span
+                ></span
+              >
+              <span class="icon"
+                ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg
+              ></span>
+            </button>
+            <div class="service-detail" id="service-system-design" hidden="">
+              <ul>
+                <li>Architecture reviews and technical roadmaps</li>
+                <li>Distributed services, queues and schedulers</li>
+                <li>Reliability, observability and scaling plans</li>
+              </ul>
+              <button class="btn btn-ghost" type="button" data-view="contact">
+                <span>Discuss a project</span
+                ><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path
+                    d="M5 12h14M13 6l6 6-6 6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+          </li>
+          <li class="service">
+            <button
+              class="service-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="service-machine-learning"
+              aria-label="Learn more about Machine learning"
+            >
+              <span class="name">Machine learning</span>
+              <span class="desc"
+                >Building and deploying models that extract signals from complex data and improve with real-world feedback.<span
+                  class="learn-more"
+                  >Learn more</span
+                ></span
+              >
+              <span class="icon"
+                ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg
+              ></span>
+            </button>
+            <div class="service-detail" id="service-machine-learning" hidden="">
+              <ul>
+                <li>Model design, training and evaluation</li>
+                <li>Production ML pipelines and deployment</li>
+                <li>Feedback loops that keep models improving</li>
+              </ul>
+              <button class="btn btn-ghost" type="button" data-view="contact">
+                <span>Discuss a project</span
+                ><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path
+                    d="M5 12h14M13 6l6 6-6 6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+          </li>
+          <li class="service">
+            <button
+              class="service-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="service-performance-engineering"
+              aria-label="Learn more about Performance engineering"
+            >
+              <span class="name">Performance engineering</span>
+              <span class="desc"
+                >Optimising critical paths, reducing latency and pushing systems to their theoretical limits.<span class="learn-more"
+                  >Learn more</span
+                ></span
+              >
+              <span class="icon"
+                ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg
+              ></span>
+            </button>
+            <div class="service-detail" id="service-performance-engineering" hidden="">
+              <ul>
+                <li>Profiling and latency work in C++ and Python</li>
+                <li>Vector search and data-intensive workloads</li>
+                <li>Benchmarks against clear performance targets</li>
+              </ul>
+              <button class="btn btn-ghost" type="button" data-view="contact">
+                <span>Discuss a project</span
+                ><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path
+                    d="M5 12h14M13 6l6 6-6 6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+          </li>
+        </ul>
+        <div class="cta-band">
+          <p>Clear thinking. Complex systems. Measurable results.</p>
+          <button class="btn" id="services-contact-cta" type="button" data-view="contact">
+            <span>Let's build something</span
+            ><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M5 12h14M13 6l6 6-6 6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </section>
+    </article>
+
+    <!-- ==================== Contact ==================== -->
+    <article
+      class="article open"
+      id="article"
+      aria-label="Portfolio detail panel"
+      style="
+        --about-hero-track-x: 0px;
+        --about-hero-track-y: 0px;
+        --about-hero-counter-x: 0px;
+        --about-hero-counter-y: 0px;
+        --about-image-front-x: 0px;
+        --about-image-front-y: 0px;
+        --about-image-back-x: 0px;
+        --about-image-back-y: 0px;
+      "
+    >
+      <section class="section contact" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+        <button class="button close" id="close" type="button" aria-label="Close contact panel">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </button>
+        <header class="section-head">
+          <h2 class="title" id="contact-title">Let's build <em>something</em>.</h2>
+          <p class="lede">I'm always open to meaningful projects and technical challenges that create real-world impact.</p>
+        </header>
+        <div class="email-card">
+          <span class="meta">Email</span>
+          <div class="email-line">
+            <a class="email" href="mailto:contact@dajourchristophe.com">contact@dajourchristophe.com</a>
+            <button class="copy-button" id="copy-email" type="button" aria-label="Copy email address">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"></rect>
+                <path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg
+              ><span class="label" aria-live="polite">Copy</span>
+            </button>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div class="column">
+            <span class="meta">What to include</span>
+            <ul class="bullet-list">
+              <li class="bullet-item">A short overview of what you're working on and the problem you're solving.</li>
+              <li class="bullet-item">The project or goal, and what stage you're at.</li>
+              <li class="bullet-item">The kind of support you're looking for.</li>
+              <li class="bullet-item">Any relevant details, timelines or constraints.</li>
+            </ul>
+          </div>
+          <div class="column">
+            <span class="meta">What to expect</span>
+            <ul class="expect-list">
+              <li class="expect-item">
+                <span class="icon"
+                  ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                    <path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg
+                ></span>
+                <div>
+                  <strong>Response time</strong>
+                  <p>I aim to respond within 3–5 business days.</p>
+                </div>
+              </li>
+              <li class="expect-item">
+                <span class="icon"
+                  ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path
+                      d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                    ></path></svg
+                ></span>
+                <div>
+                  <strong>Project fit</strong>
+                  <p>I focus on technically ambitious, high-impact work.</p>
+                </div>
+              </li>
+              <li class="expect-item">
+                <span class="icon"
+                  ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path
+                      d="M7 11l3 3 7-7M5 19h14"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path></svg
+                ></span>
+                <div>
+                  <strong>Collaboration</strong>
+                  <p>Clear communication, high standards and great execution.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- ==================== Social profiles ==================== -->
+    <article
+      class="article open"
+      id="article"
+      aria-label="Portfolio detail panel"
+      style="
+        --about-hero-track-x: 0px;
+        --about-hero-track-y: 0px;
+        --about-hero-counter-x: 0px;
+        --about-hero-counter-y: 0px;
+        --about-image-front-x: 0px;
+        --about-image-front-y: 0px;
+        --about-image-back-x: 0px;
+        --about-image-back-y: 0px;
+      "
+    >
+      <section class="section social-media" role="dialog" aria-modal="true" aria-labelledby="social-title">
+        <button class="button close" id="close" type="button" aria-label="Close social media panel">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </button>
+        <header class="section-head">
+          <h2 class="title" id="social-title">Connect <em>with me</em>.</h2>
+          <p class="lede">A few places I share ideas, build in public and connect with the community.</p>
+        </header>
+        <ul class="social-grid">
+          <li>
+            <a
+              class="social-link"
+              href="https://github.com/DaJourJChristophe"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile (opens in a new tab)"
+            >
+              <span class="icon"
+                ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                  <path
+                    d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"
+                  ></path></svg
+              ></span>
+              <span><span class="name">GitHub</span><span class="handle">github.com/DaJourJChristophe</span></span>
+              <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  d="M7 17L17 7M9 7h8v8"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="social-link" href="mailto:contact@dajourchristophe.com" aria-label="Email contact@dajourchristophe.com">
+              <span class="icon"
+                ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"></rect>
+                  <path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg
+              ></span>
+              <span><span class="name">Email</span><span class="handle">contact@dajourchristophe.com</span></span>
+              <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  d="M7 17L17 7M9 7h8v8"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </article>
+
+    <!-- ==================== Terms of Service ==================== -->
+    <article
+      class="article open"
+      id="article"
+      aria-label="Portfolio detail panel"
+      style="
+        --about-hero-track-x: 0px;
+        --about-hero-track-y: 0px;
+        --about-hero-counter-x: 0px;
+        --about-hero-counter-y: 0px;
+        --about-image-front-x: 0px;
+        --about-image-front-y: 0px;
+        --about-image-back-x: 0px;
+        --about-image-back-y: 0px;
+      "
+    >
+      <section class="section legal" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+        <button class="button close" id="close" type="button" aria-label="Close Terms of Service panel">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </button>
+        <header class="section-head">
+          <h2 class="title" id="legal-title">Terms of Service</h2>
+          <span class="updated">Last updated: April 8, 2026</span>
+          <p class="lede">
+            These terms govern use of this site, project inquiries, and any collaboration that may follow. They are written to set
+            expectations clearly and keep communication straightforward.
+          </p>
+        </header>
+        <div class="content">
+          <div class="legal-block">
+            <h3>Use of this site</h3>
+            <p>This site is intended to present professional work, services, and ways to get in touch.</p>
+          </div>
+          <div class="legal-block">
+            <h3>Project inquiries</h3>
+            <p>Submitting a message or inquiry does not create a client relationship, partnership, or guarantee of availability.</p>
+          </div>
+          <div class="legal-block">
+            <h3>Intellectual property</h3>
+            <p>
+              Unless otherwise noted, the content, writing, visuals, and project materials presented here remain the property of their
+              respective owner.
+            </p>
+          </div>
+          <div class="legal-block">
+            <h3>No warranty</h3>
+            <p>This site and its contents are provided as-is for general information.</p>
+          </div>
+        </div>
+        <p class="footer-note">
+          For questions about these policies, email <a href="mailto:contact@dajourchristophe.com">contact@dajourchristophe.com</a>.
+        </p>
+      </section>
+    </article>
+
+    <!-- ==================== Privacy Policy ==================== -->
+    <article
+      class="article open"
+      id="article"
+      aria-label="Portfolio detail panel"
+      style="
+        --about-hero-track-x: 0px;
+        --about-hero-track-y: 0px;
+        --about-hero-counter-x: 0px;
+        --about-hero-counter-y: 0px;
+        --about-image-front-x: 0px;
+        --about-image-front-y: 0px;
+        --about-image-back-x: 0px;
+        --about-image-back-y: 0px;
+      "
+    >
+      <section class="section legal" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+        <button class="button close" id="close" type="button" aria-label="Close Privacy Policy panel">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </button>
+        <header class="section-head">
+          <h2 class="title" id="legal-title">Privacy Policy</h2>
+          <span class="updated">Last updated: April 8, 2026</span>
+          <p class="lede">
+            This policy explains what information may be collected through this site, how it is used, and the principles that guide how
+            contact and inquiry information is handled.
+          </p>
+        </header>
+        <div class="content">
+          <div class="legal-block">
+            <h3>Information you provide</h3>
+            <p>
+              If you choose to make contact, information such as your name, email address, organization, and message details may be received
+              solely for the purpose of reviewing and responding to your inquiry.
+            </p>
+          </div>
+          <div class="legal-block">
+            <h3>How information is used</h3>
+            <p>Contact information is used to reply to inquiries, evaluate project fit, and continue relevant conversations.</p>
+          </div>
+          <div class="legal-block">
+            <h3>Retention and security</h3>
+            <p>Reasonable care is taken to handle inquiry information responsibly and retain it only as long as needed.</p>
+          </div>
+          <div class="legal-block">
+            <h3>Third-party services</h3>
+            <p>External links and embedded services may have their own privacy practices.</p>
+          </div>
+        </div>
+        <p class="footer-note">
+          For questions about these policies, email <a href="mailto:contact@dajourchristophe.com">contact@dajourchristophe.com</a>.
+        </p>
+      </section>
+    </article>
+  </section>
+</article>
