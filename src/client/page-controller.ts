@@ -282,7 +282,7 @@ menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open n
 document.getElementById('mobile-menu')?.setAttribute('aria-hidden', String(!isOpen));
 if (isOpen) {
 window.setTimeout((): void => {
-document.querySelector('.mobile-menu-list button')?.focus();
+(el as HTMLElement | null)?.focus();
 }, 180);
 }
 return;
